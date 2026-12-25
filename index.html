@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Riham Alshoubassi | Portfolio &amp; System Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -80,8 +86,10 @@
           <h2 class="panel-title">PROJECTS PIPELINE</h2>
 
           <article class="project-card">
-            <h3><span class="dot"></span> circle-fashion</h3>
-            <p>Web / Sustainable Fashion Platform<br />Graduation Project</p>
+            <div>
+              <h3><span class="dot"></span> circle-fashion</h3>
+              <p>Web / Sustainable Fashion Platform<br />Graduation Project</p>
+            </div>
             <div class="tags">
               <span>HTML</span>
               <span>CSS</span>
@@ -91,8 +99,10 @@
           </article>
 
           <article class="project-card">
-            <h3><span class="dot"></span> circle-fashion-app</h3>
-            <p>Mobile App (Arabic / English)</p>
+            <div>
+              <h3><span class="dot"></span> circle-fashion-app</h3>
+              <p>Mobile App (Arabic / English)</p>
+            </div>
             <div class="tags">
               <span>Flutter</span>
               <span>Dart</span>
@@ -101,8 +111,10 @@
           </article>
 
           <article class="project-card">
-            <h3><span class="dot"></span> R2 Smart Vending</h3>
-            <p>IoT &amp; AI Delivery System</p>
+            <div>
+              <h3><span class="dot"></span> R2 Smart Vending</h3>
+              <p>IoT &amp; AI Delivery System</p>
+            </div>
             <div class="tags">
               <span>Python</span>
               <span>Flutter</span>
@@ -180,7 +192,7 @@
     </aside>
   </main>
 
-<script>
+  <script>
     const grid = document.getElementById("commitGrid");
     const referencePattern = [
       // Row 1 (18 cells)
@@ -196,7 +208,7 @@
     referencePattern.forEach((lvl, idx) => {
       const cell = document.createElement("span");
       cell.className = `c-cell lvl-${lvl}`;
-      cell.title = `Cell ${idx + 1} — Level ${lvl}/4`;
+      cell.title = `Cell ${idx + 1} — Activity Level ${lvl}/4`;
       grid.appendChild(cell);
     });
   </script>
