@@ -480,3 +480,79 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* New content styles */
+.stack { justify-content: flex-start; }
+.meta-list a { color: var(--muted); }
+.meta-list a:hover { color: var(--accent); }
+.about { color: var(--muted); font-size: 0.82rem; }
+.project-card { flex: 0 0 auto; }
+.card-links { display: flex; gap: 0.9rem; margin-top: 0.6rem; }
+.card-links a { color: var(--accent); font-size: 0.76rem; font-weight: 600; }
+.timeline { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.timeline > li { border-left: 2px solid var(--border-bright); padding-left: 0.65rem; }
+.timeline strong { display: block; font-size: 0.8rem; }
+.timeline small { display: block; color: var(--muted); font-size: 0.72rem; }
+.timeline ul { margin: 0.4rem 0 0 1rem; color: var(--muted); font-size: 0.75rem; }
+.gh-chart { display: block; width: 100%; margin-top: 0.6rem; padding: 0.4rem; background: var(--text); border-radius: 6px; }
+
+/* Blueprint connector lines */
+html { font-size: 13.5px; }
+.dashboard, .center-grid, .center-col { gap: 30px; }
+.dashboard { max-width: 1500px; }
+.col, .stack { gap: 20px; }
+.center-col { gap: 30px; justify-content: flex-start; }
+.panel { position: relative; }
+.banner-panel { border-color: var(--accent); box-shadow: 0 0 14px rgba(56, 189, 248, 0.25); }
+
+/* down from the banner to both columns */
+.banner-panel::before, .banner-panel::after {
+  content: ""; position: absolute; top: 100%; height: 30px; border-left: 1.5px solid var(--border-bright);
+}
+.banner-panel::before { left: 25%; }
+.banner-panel::after { left: 75%; }
+
+/* sideways between columns, ending in a dot */
+.left-col .panel::after, .right-col .panel::after, .stack .panel::after {
+  content: ""; position: absolute; top: 34px; width: 31px; height: 7px;
+  background:
+    radial-gradient(circle, var(--accent) 3px, transparent 3.5px) center / 7px 7px no-repeat,
+    linear-gradient(var(--border-bright), var(--border-bright)) center / 100% 1.5px no-repeat;
+}
+.left-col .panel::after { left: 100%; }
+.right-col .panel::after, .stack .panel::after { right: 100%; }
+
+@media (max-width: 1150px) {
+  .panel::before, .panel::after { display: none; }
+}
+
+/* Fit the whole board on one screen */
+html { font-size: clamp(10.5px, min(0.85vw, 1.7vh), 14px); }
+.topbar { padding: 0.6rem 1.4rem; }
+.dashboard { max-width: 108rem; margin: 1.6rem auto; padding: 0 2rem; grid-template-columns: 20rem minmax(0, 1fr) 18rem; column-gap: 2.6rem; }
+.center-grid { column-gap: 2.6rem; }
+.project-card { padding: 0.6rem 0.8rem; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 0.8rem; }
+.project-card > div:first-child { flex: 0 0 100%; }
+.project-card p { margin-bottom: 0.4rem; }
+.card-links { margin-top: 0; }
+.left-col .panel::after, .right-col .panel::after, .stack .panel::after { width: calc(2.6rem + 1px); }
+
+/* one stem that splits into both columns, like the reference */
+.banner-panel::after { left: 50%; top: 100%; height: 15px; }
+.banner-panel::before {
+  left: 25%; right: 25%; top: calc(100% + 15px); height: 15px;
+  border: 1.5px solid var(--border-bright); border-bottom: 0; border-radius: 10px 10px 0 0;
+}
+
+@media (max-width: 1150px) {
+  html { font-size: 14px; }
+  .dashboard { grid-template-columns: 1fr; }
+}
+
+/* Wider board, readable text (replaces the one-screen scaling) */
+@media (min-width: 1151px) {
+  html { font-size: clamp(14px, 0.9vw, 16px); }
+  .dashboard { max-width: none; padding: 0 1.5vw; grid-template-columns: 19vw minmax(0, 1fr) 18vw; column-gap: 2.2rem; }
+  .center-grid { grid-template-columns: 1.1fr 1fr; column-gap: 2.2rem; }
+  .left-col .panel::after, .right-col .panel::after, .stack .panel::after { width: calc(2.2rem + 1px); }
+}
